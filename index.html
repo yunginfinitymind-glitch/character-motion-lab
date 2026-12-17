@@ -63,7 +63,7 @@ figure{margin:22px 0 12px}figcaption{font-size:15px;color:#e4c68b;margin-bottom:
 .shoot ol{counter-reset:step;padding:0;margin:0}
 .shoot li{list-style:none;display:grid;grid-template-columns: .92fr 1.08fr;gap:6%;align-items:center;border-bottom:1px solid #ffffff1c;padding:36px 0;counter-increment:step}
 .shoot h4{font-size:21px;line-height:1.5;margin:0 0 16px;letter-spacing:-.045em}
-.shoot h4:before{content:"STEP 0" counter(step);display:block;font: bold 13px Georgia;letter-spacing:.16em;color:#ebc783;margin-bottom:10px}
+.shoot li h4:before{content:"STEP 0" counter(step);display:block;font: bold 13px Georgia;letter-spacing:.16em;color:#ebc783;margin-bottom:10px}
 .shoot p{line-height:1.85;font-size:16px}
 .shoot figure{margin:0}
 .shoot figcaption{margin:10px 0 0;font-size:14px;color:#c1b8ce}
@@ -74,6 +74,11 @@ figure{margin:22px 0 12px}figcaption{font-size:15px;color:#e4c68b;margin-bottom:
 .recoil{aspect-ratio:1200/416;background:#312939 url('game/assets/hero.png') top center/100% 400% no-repeat;margin-top:16px}
 .shoot .note{font-size:14px;color:#aaa2b9}
 @media(max-width:820px){.proof article:first-child,.shoot li{display:block}.shoot figure,.proof .pair{margin-top:20px}.shoot li{padding:26px 0}.shoot h4{font-size:19px}.shoot p,.shoot .lead{font-size:15px}}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:30px 0 22px}
+.comparison h4{font-size:18px;margin:0 0 14px;color:#ecc78f}
+.comparison p,.story p{font-size:16px;line-height:1.8}
+.workflow{font-size:22px;padding-top:32px;margin:0;border-top:1px solid #ffffff26}
+@media(max-width:820px){.comparison{display:block}.comparison figure{margin-bottom:26px}.story p,.comparison p{font-size:15px}.workflow{font-size:19px}}
 </style>
 <header id="top"><span class="eyebrow">✦ &nbsp; CHARACTER MOTION LAB</span><a href="#process">제작 과정 ↓</a></header>
 <main>
@@ -86,12 +91,20 @@ figure{margin:22px 0 12px}figcaption{font-size:15px;color:#e4c68b;margin-bottom:
 <div id="demo"><div class="bar"><small>◆ &nbsp; LIVE DEMO</small><a id="open" target="_blank" rel="noopener">새 창에서 열기 ↗</a></div>
 <div class="frame"><iframe title="인터랙티브 데모" allow="fullscreen"></iframe></div></div>
 </section>
-<section id="process"><small>01 — 04 &nbsp; / &nbsp; MAKING OF</small><h2>두 가지 방식으로 만든 캐릭터 모션</h2>
+<section id="process"><small>01 — 04 &nbsp; / &nbsp; MAKING OF</small><h2>원화 한 장으로 어디까지 움직일 수 있을까?</h2>
 <div class="proof">
-<article><h3>01 · 02 &nbsp; 한 장의 원화에서 다섯 명의 호흡으로</h3><div class="lineup"><img src="lineup.png" alt="엘프, 서큐버스, 마녀, 뱀파이어의 원화"><img src="kael.png" alt="긴 망토로 수정한 흑기사"></div><p>정면 원화에서 캐릭터를 분리하고 WebGL 메시의 위치별로 움직임을 다르게 설정했다. 얼굴이 일렁이는 문제는 머리를 한 덩어리로 회전시켜 줄였다. 마녀의 앞치맛단은 별도 메시로 분리해 다리와 다른 속도로 움직인다.</p><div class="pair"><a href="party.html#selene"><img src="profile2.png" alt="셀레네 소개 화면"></a><a href="party.html#cards"><img src="cards.png" alt="계약 카드 선택 화면"></a></div><p>소개 화면과 카드 화면은 같은 모션을 공유한다. 카드에서는 상반신이 프레임 밖으로 나오게 배치하고, 선택 결과에 따라 소환과 강화를 구분했다.</p></article>
+<article><h3>01 · 02 &nbsp; 프로필의 호흡은 원화 한 장으로 충분했다</h3><div class="lineup"><img src="lineup.png" alt="엘프, 서큐버스, 마녀, 뱀파이어의 원화"><img src="kael.png" alt="긴 망토로 수정한 흑기사"></div><div class="story"><p>프로필에서 필요한 건 제자리에서 숨을 쉬고 머리카락이 살짝 흔들리는 정도다. 이 정도의 2.5D 모션은 캐릭터마다 정면 원화 한 장에 메시를 씌우고, 부위별로 움직이는 양과 시점을 달리하는 것만으로도 만들 수 있었다.</p>
+<p>마녀 셀레네는 숨을 들이쉴 때 어깨가 먼저 올라가고 머리카락 끝이 한 박자 늦게 따라온다. 얼굴은 이목구비가 일렁이지 않도록 한 덩어리로 움직였다. 치마와 다리가 함께 휘는 부분만 앞치맛단을 떼어 별도로 움직였다.</p></div><div class="pair"><a href="party.html#selene"><img src="profile2.png" alt="셀레네 소개 화면"></a><a href="party.html#cards"><img src="cards.png" alt="계약 카드 선택 화면"></a></div><p>전신 소개와 카드 선택 화면은 같은 모션을 쓴다. 카드에서는 치맛단 높이에서 화면을 잘라 상반신이 카드 위로 나오게 했다.</p></article>
 <article class="shoot">
-<h3>03 · 04 &nbsp; 2D 원화에서 인게임 에셋 제작하기</h3>
-<p class="lead">인게임 에셋은 조준 방향이 바뀌어도 양발이 바닥에 붙어 있고, 발사할 때는 손목부터 골반까지 반동이 전달되도록 자세를 정밀하게 제어해야 한다. 그래서 원하는 자세를 말로 설명하는 대신, 3D 마네킹의 관절을 직접 조정해 조준과 반동 자세를 잡고 그 결과를 2D 원화에 옮겨 봤다.</p>
+<h3>03 · 04 &nbsp; 다섯 방향의 사격에는 정확한 자세 기준이 필요했다</h3>
+<p class="lead">사격에서는 조준 방향을 바꿔도 양발은 고정되고 어깨 위치는 거의 유지돼야 한다. 반면 손과 총구는 목표를 따라 움직여야 한다. 원화와 프롬프트만으로 자세를 바꿔 그려 보니, 한 장씩 보면 자연스러워도 연속으로 전환할 때 손 위치와 총구 각도가 어긋났다.</p>
+<section class="comparison" aria-label="808 초기 조립과 방향별 원화 비교">
+<figure><h4>초기 시도 · 몸통 하나에 팔 두 세트</h4><a href="assembly.png"><img loading="lazy" src="assembly.png" alt="초기 808 조립본의 조준, 반동, 팔만 분리한 모습"></a><figcaption>위부터 기본 자세, 최대 반동, 팔 파츠만 표시한 모습</figcaption>
+<p>좌우 끝 자세에서 팔을 가져와 공통 몸통에 붙이고 중간 각도는 메시를 변형해 만들었다. 왼쪽에서 두 번째인 약좌를 보면 팔꿈치가 납작하게 접히고 총은 머리 뒤로 거의 사라진다.</p></figure>
+<figure><h4>개선 · 같은 마네킹에 맞춘 방향별 원화</h4><a href="directional.png"><img loading="lazy" src="directional.png" alt="다섯 방향별로 다시 그린 808의 조준, 반동, 본 배치"></a><figcaption>위부터 기본 자세, 최대 반동, 관절과 본을 표시한 모습</figcaption>
+<p>같은 약좌에서 총구가 머리 위로 드러나고 소매가 어깨에 자연스럽게 이어진다. 마네킹으로 가려지는 부분까지 먼저 확인하고 방향별로 원화를 다시 그렸다. 각 원화에서는 작은 반동만 리깅으로 처리했다.</p></figure>
+</section>
+<h4 class="workflow">3D에서 정한 자세를 2D 사격 모션으로 옮긴 다섯 단계</h4>
 <ol>
 <li><div><h4>원화를 기준으로 3D 마네킹 만들기</h4>
 <p>원화에서 머리, 어깨, 골반, 무릎과 발의 위치를 짚고 Blender에서 몸통과 팔다리로 구성된 마네킹을 만들었다. 같은 자세도 카메라 각도에 따라 다르게 보이므로 원화 위에 마네킹을 겹쳐 보며 체형과 시점을 맞췄다.</p>
@@ -130,10 +143,10 @@ document.getElementById('kick').oninput=e=>{
  document.getElementById('kickValue').textContent=['기본','33%','67%','최대'][v]
 }
 const items=[
-['party.html#selene','마녀의 기사 · 캐릭터 모션','마녀의 호흡을 따라 머리카락과 치맛단이 시차를 두고 움직인다. 같은 원화에서 출발한 다섯 캐릭터의 움직임을 비교해 보자.','아래 초상화로 전환하고 ⚙ 설정에서 메시와 호흡 크기를 확인할 수 있다.','profile'],
+['party.html#selene','마녀의 기사 · 캐릭터 모션','정면 원화 한 장에 호흡을 넣었다. 어깨가 올라갈 때 머리카락과 치맛단이 조금씩 늦게 따라오는 모습을 살펴보자.','아래 초상화로 전환하고 ⚙ 설정에서 메시와 호흡 크기를 확인할 수 있다.','profile'],
 ['party.html#cards','마녀의 기사 · 계약 선택','전투 콘셉트 일러스트 위에 세 장의 카드를 띄운 UI 데모. 흑기사로 시작해 최대 다섯 명까지 편성할 수 있다.','카드 한 장을 고르고 다음 선택을 누르면 동료와 강화 단계가 유지된다.','cards'],
-['pose.html','808 · 3D 포즈 편집기','발과 손을 고정한 채 자세를 조정하고, 조준 방향과 반동을 서로 다른 가중치로 합성한다.','Left Aim을 50%, Recoil을 100%로 설정해 반동을 비교해 보자. 새 창을 열면 더 넓게 편집할 수 있다.','pose'],
-['game/index.html','808 · 정문 방어전','한 명의 사수로 방어선을 지키는 20웨이브 게임. 조준 방향에 따라 자세가 바뀌고 탄환이 적과 충돌할 때 피해가 발생한다.','누른 채 드래그해 연속 사격한다. 탄창을 누르거나 R 키로 재장전한다.','game']]
+['pose.html','808 · 3D 포즈 편집기','원화와 프롬프트만으로는 다섯 방향의 손 위치와 총구 각도를 맞추기 어려웠다. 3D 마네킹으로 조준과 반동을 먼저 설계했다.','Left Aim을 50%, Recoil을 100%로 설정해 반동을 비교해 보자. 새 창을 열면 더 넓게 편집할 수 있다.','pose'],
+['game/index.html','808 · 정문 방어전','한 명의 사수로 방어선을 지키는 20웨이브 게임. 좌우로 조준을 바꿔도 양발은 제자리에 남고, 총을 쏘면 손목과 몸통이 함께 반동을 받는다.','누른 채 드래그해 연속 사격한다. 탄창을 누르거나 R 키로 재장전한다.','game']]
 const $=s=>document.querySelector(s)
 function load(i){
 let [url,title,intro,tip,id]=items[i];$('#stage').className=id;$('#name').textContent=title;$('#intro').textContent=intro;$('#tip').textContent=tip
